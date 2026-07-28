@@ -1,0 +1,1 @@
+window.CAP3_PAGES = {};
