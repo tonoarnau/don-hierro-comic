@@ -348,7 +348,7 @@ const STORY = {
     { id:2, title:"La Carrera hacia las Nubes", subtitle:"Nueva York, 1929–1931",
       dataFile:"cap2_data.js", varName:"CAP2_PAGES", count:12, doneCount:12, pages:null },
     { id:3, title:"Torres del Mañana", subtitle:"Presente",
-      dataFile:"cap3_data.js", varName:"CAP3_PAGES", count:12, doneCount:0, pages:null }
+      dataFile:"cap3_data.js", varName:"CAP3_PAGES", count:12, doneCount:12, pages:null }
   ]
 };
 
@@ -368,6 +368,13 @@ const loadedChapters = new Set();
 function ensureChapterLoaded(idx, cb){
   const ch = STORY.chapters[idx];
   if(loadedChapters.has(idx) && ch.pages){
+    cb();
+    return;
+  }
+  // Si los datos ya están embebidos en este mismo archivo (versión de archivo único), úsalos directamente
+  if(window[ch.varName]){
+    ch.pages = buildPages(ch.count, window[ch.varName]);
+    loadedChapters.add(idx);
     cb();
     return;
   }
